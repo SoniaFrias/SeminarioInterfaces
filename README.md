@@ -108,4 +108,4 @@ El cambio de perspectiva en este caso afecta a toda la matriz ya que se construy
 
 ![perspectiva](Ejercicio19/image-perspectiva.png) ![ortografica](Ejercicio19/image-ortografica.png)
 
-Visualmente, en **perspectiva** la cuarta fila copia la profundidad en la componente homogénea ($w = -z_{\text{view}}$), de modo que al realizar la división perspectiva en *NDC* los objetos más lejanos se proyectan más pequeños. En cambio, en proyección **ortográfica** la cuarta fila mantiene $w = 1$, eliminando la deformación por profundidad y haciendo que los cubos conserven exactamente el mismo tamaño en pantalla independientemente de su distancia a la cámara.
+Visualmente, en **perspectiva** la cuarta fila copia la profundidad en la componente homogénea ($w = -z_{\text{view}}$), de modo que al realizar la división perspectiva en *NDC* los objetos más lejanos se proyectan más pequeños. En cambio, en proyección **ortográfica** la cuarta fila mantiene $w = 1$, eliminando la deformación por profundidad y haciendo que los cubos conserven el mismo tamaño en pantalla independientemente de su distancia a la cámara.
