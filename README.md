@@ -30,6 +30,20 @@ Además, dado que el objeto para el que se quieren obtener las coordenadas no es
 
 $$M = \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
 
+$$
+\begin{aligned}
+M &= \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} \\\\
+&= \begin{pmatrix} 2 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P_{\text{mundo}} = M \cdot P_{\text{local}} &= \begin{pmatrix} 2 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 0.5 \\\\ 0.5 \\\\ 0.5 \\\\ 1 \end{pmatrix} \\\\
+&= \begin{pmatrix} (2 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (3 \cdot 1) \\\\ (0 \cdot 0.5) + (2 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \\\\ (0 \cdot 0.5) + (0 \cdot 0.5) + (2 \cdot 0.5) + (1 \cdot 1) \\\\ (0 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \end{pmatrix} = \begin{pmatrix} 4 \\\\ 2 \\\\ 2 \\\\ 1 \end{pmatrix}
+\end{aligned}
+$$
+
 Para obtener las coordenadas de un punto en el espacio mundial, se debe multiplicar M por el punto P. Al trabajar en coordenadas homogéneas, el punto está expresado en sus 3 coordenadas espaciales y una cuarta componente w añadida, cuyo valor tomará 1 si es un punto o 0 si es una dirección. Por tanto, el resultado para el punto (0.5, 0.5, 0.5) es:
 
 $$P_{mundo} = M \cdot P_{local} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 0.5 \\ 0.5 \\ 0.5 \\ 1 \end{pmatrix} = \begin{pmatrix} (2 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (3 \cdot 1) \\ (0 \cdot 0.5) + (2 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (2 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \\ 2 \\ 1 \end{pmatrix}$$
@@ -50,7 +64,7 @@ Además, muestra mediante gizmos el vértice (-0.5, 0.5, -0.5) de cada cubo
 ## Ejercicio 18
 **Dibuja en un programa de edición gráfica o diagrama el recorrido de las coordenadas de un vértice específico del cubo rojo a lo largo del pipeline gráfico:** 
 
-    `Local → World → Camera/View → Clip Space → NDC → Viewport/Screen\`
+    Local → World → Camera/View → Clip Space → NDC → Viewport/Screen\
 
 **Indica cómo cambia su valor en cada espacio y aplica la transformación manualmente a un punto (por ejemplo, el vértice (0.5, 0.5, 0.5)) registrando los resultados paso a paso.**
 
