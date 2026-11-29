@@ -28,13 +28,9 @@ La matriz de transformación de modelo se obtiene calculando el producto de matr
 
 Además, dado que el objeto para el que se quieren obtener las coordenadas no está girado en ningún eje, en ese caso concreto R es la matriz identidad I4x4.
 
-$$M = \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
-
 $$M = \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} = \begin{pmatrix} 2 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}$$
 
 Para obtener las coordenadas de un punto en el espacio mundial, se debe multiplicar M por el punto P. Al trabajar en coordenadas homogéneas, el punto está expresado en sus 3 coordenadas espaciales y una cuarta componente w añadida, cuyo valor tomará 1 si es un punto o 0 si es una dirección. Por tanto, el resultado para el punto (0.5, 0.5, 0.5) es:
-
-$$P_{mundo} = M \cdot P_{local} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 0.5 \\ 0.5 \\ 0.5 \\ 1 \end{pmatrix} = \begin{pmatrix} (2 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (3 \cdot 1) \\ (0 \cdot 0.5) + (2 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (2 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \\ 2 \\ 1 \end{pmatrix}$$
 
 $$P_{\text{mundo}} = M \cdot P_{\text{local}} = \begin{pmatrix} 2 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 0.5 \\\\ 0.5 \\\\ 0.5 \\\\ 1 \end{pmatrix} = \begin{pmatrix} (2 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (3 \cdot 1) \\\\ (0 \cdot 0.5) + (2 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \\\\ (0 \cdot 0.5) + (0 \cdot 0.5) + (2 \cdot 0.5) + (1 \cdot 1) \\\\ (0 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \end{pmatrix} = \begin{pmatrix} 4 \\\\ 2 \\\\ 2 \\\\ 1 \end{pmatrix}$$
 
