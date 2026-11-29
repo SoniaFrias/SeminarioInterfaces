@@ -2,6 +2,8 @@
 
 Repositorio con el código correspondiente a los ejercicios del seminario.
 
+**Versión de Unity:** 6.6
+
 | Autores | ALU |
 | :--- | :--- |
 | Érika Crespo Molero | alu0101639185@ull.edu.es |
@@ -9,14 +11,14 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 | Candela García Cruz | alu0101655659@ull.edu.es |
 | Saúl Lorenzo Armas | alu0101642468@ull.edu.es |
 
-* **Versión de Unity:** 6.6
-
 <details>
   <summary><b>Índice de ejercicios</b></summary>
+
   1. [Ejercicio 16](#Ejercicio-16)
   2. [Ejercicio 17](#Ejercicio-17)
   3. [Ejercicio 18](#Ejercicio-18)
   4. [Ejercicio 19](#Ejercicio-19)
+
 </details>
 
 ## Ejercicio 16
@@ -24,9 +26,12 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 
 ---
 
-La matriz de transformación de modelo se obtiene calculando el producto de matrices M=TRS, donde; T es la matriz de traslación; R la matriz de rotación que se calcula como el producto de las matrices individuales en los 3 ejes de rotación:  R = Ry x Rx x Rz ; S es la matriz de escala.
+La matriz de transformación de modelo se obtiene calculando el producto de matrices $M = T \cdot R \cdot S$, donde:
+- T es la matriz de traslación
+- R la matriz de rotación que se calcula como el producto de las matrices individuales en los 3 ejes de rotación:  $R = R_y \cdot R_x \cdot R_z$ 
+- S es la matriz de escala
 
-Además, dado que el objeto para el que se quieren obtener las coordenadas no está girado en ningún eje, en ese caso concreto R es la matriz identidad I4x4.
+Además, dado que el objeto para el que se quieren obtener las coordenadas no está girado en ningún eje, en ese caso concreto R es la matriz identidad $I_{4x4}$.
 
 $$M = \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} = \begin{pmatrix} 2 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 1 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 1 \end{pmatrix}$$
 
@@ -45,7 +50,7 @@ Se ha creado la escena incluyendo la cámara, plano y los cubos, colocados en po
 
 El [script](Ejercicio17/VisualizacionMatriz.cs) contiene las referencias a los 3 objetos y muestra por pantalla utilizando OnGUI las matrices de proyección (projectionMatrix) y vista (worldToCameraMatrix), obtenidas a través de la cámara. Luego, para cada objeto se obtiene la matriz modelo a través de localToWorldMatrix, aunque se podría calcular a mano siguiendo los pasos descritos en el ejercicio anterior, y se calculan para un vértice los resultados de aplicar las transformaciones sucesivas (de espacio local a mundo, cámara, espcio de recorte, viewport y pixeles de la pantalla).
 
-Además, muestra mediante gizmos el vértice (-0.5, 0.5, -0.5) de cada cubo
+Además, muestra mediante gizmos el vértice **(-0.5, 0.5, -0.5)** de cada cubo.
 
 ## Ejercicio 18
 **Dibuja en un programa de edición gráfica o diagrama el recorrido de las coordenadas de un vértice específico del cubo rojo a lo largo del pipeline gráfico:** 
@@ -66,3 +71,41 @@ Aplicando las operaciones manualmente se obtienen resultados muy parecidos, las 
 **En la escena del ejercicio 17, mueve o rota uno de los cubos y muestra cómo cambian los valores de su matriz de modelo. Rota la cámara y muestra cómo se modifica la matriz de vista. Cambia entre proyección ortográfica y perspectiva en tiempo de ejecución y compara las diferencias numéricas de los elementos de la matriz de proyección.**
 
 ---
+
+### Traslación y rotación de un cubo
+
+En el vídeo se puede observar cómo, al mover o rotar el cubo, cambia la matriz $M = T \cdot R \cdot S$ y el resultado del punto $P$. 
+
+![gif](Ejercicio19/MovimientoRotacionCubo.gif)
+
+En la primera parte del vídeo se mueve el cubo en sus componentes $(x, y, z)$ de manera independiente, lo que permite observar cómo influyen en la matriz $M$. Dado que se modifica únicamente la matriz de traslación $T$, cuya forma es:
+
+![alt text](Ejercicio19/image.png)
+
+Los cambios se ven reflejados en la cuarta columna y en la fila correspondiente a la componente concreta que se modifica; es decir, al variar la posición en $x$, cambia el primer valor de la cuarta columna en la matriz $M$, desplazando directamente las coordenadas globales del vértice $P$.
+
+En la segunda parte, al rotar el cubo cambia la matriz ya que se está modificando la matriz de rotación $R$, que se calcula como $R = R_y \cdot R_x \cdot R_z$. 
+
+![alt text](Ejercicio19/image-1.png) ![alt text](Ejercicio19/image-2.png) ![alt text](Ejercicio19/image-3.png)
+
+Para observar adecuadamente cómo afecta cada una de estas tres matrices, en el vídeo se gira una componente manteniendo las otras dos a $0$. Por ejemplo, al girar únicamente sobre el eje $x$, vemos cómo los valores que cambian en la submatriz superior izquierda de $3 \times 3$ coinciden exactamente con los de la matriz $R_x$ (imagen *Rotation X*), y ocurre de forma análoga al rotar individualmente sobre los ejes $y$ y $z$. Al mismo tiempo, esta rotación desplaza el vértice $P$ alrededor del centro del cubo en el espacio del mundo.
+
+### Traslación y rotación de la cámara
+
+En este caso se mueve la cámara, lo que afecta a la matriz $V$ y cambia el resultado del punto $P$ (a partir del paso Camera/View del pipeline).
+
+![gif](Ejercicio19/RotacionCamara.gif)
+
+En el caso del movimiento, los cambios también se reflejan en la cuarta columna de $V$, aunque con signo inverso en $𝑋$ e $𝑌$ respecto al cubo. Por otra parte, al rotar la cámara los valores no coinciden directamente con las matrices $𝑅_𝑥, 𝑅_𝑦, 𝑅_𝑧$ ya que la matriz de vista aplica la rotación inversa y sigue la convención de que el espacio de cámara mira hacia $-Z$ invirtiendo el signo de la tercera fila.
+
+### Proyección Ortográfica y perspectiva
+
+Al cambiar la proyección de perspectiva a ortográfica se observan cambios sobre la matriz de proyección y cambia el resultado del punto $P$ (a partir del paso Clip Space del pipeline).
+
+![gif](Ejercicio19/Proyeccion.gif)
+
+El cambio de perspectiva en este caso afecta a toda la matriz ya que se construyen de manera diferente según el tipo. En el caso de la *perspectiva* se transforma utiliza un tronco de pirámide (frustum) y en el caso de la ortográfica una caja rectangular.
+
+![perspectiva](Ejercicio19/image-perspectiva.png) ![ortografica](Ejercicio19/image-ortografica.png)
+
+Visualmente, en **perspectiva** la cuarta fila copia la profundidad en la componente homogénea ($w = -z_{\text{view}}$), de modo que al realizar la división perspectiva en *NDC* los objetos más lejanos se proyectan más pequeños. En cambio, en proyección **ortográfica** la cuarta fila mantiene $w = 1$, eliminando la deformación por profundidad y haciendo que los cubos conserven exactamente el mismo tamaño en pantalla independientemente de su distancia a la cámara.
