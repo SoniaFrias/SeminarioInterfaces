@@ -15,6 +15,8 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
   <summary><b>Índice de ejercicios</b></summary>
   1. [Ejercicio 16](#Ejercicio-16)
   2. [Ejercicio 17](#Ejercicio-17)
+  3. [Ejercicio 18](#Ejercicio-18)
+  4. [Ejercicio 19](#Ejercicio-19)
 </details>
 
 ## Ejercicio 16
@@ -41,6 +43,26 @@ Se ha creado la escena incluyendo la cámara, plano y los cubos, colocados en po
 
 ![imagen](Ejercicio17/ejercicio17.png)
 
-El [script](Ejercicio17/VisualizacionMatriz.cs) contiene las referencias a los 3 objetos y muestra por pantalla utilizando OnGUI las matrices de proyección (projectionMatrix) y vista (worldToCameraMatrix), obtenidas a través de la cámara. Luego, para cada objeto se obtiene la matriz modelo a través de localToWorldMatrix, aunque se podría calcular a mano siguiendo los pasos descritos en el ejercicio anterior, y se calculan para un vértice los resultados de aplicar las transformaciones sucesivas (de espacio local a mundo, cámara/vista y proyección/recorte).
+El [script](Ejercicio17/VisualizacionMatriz.cs) contiene las referencias a los 3 objetos y muestra por pantalla utilizando OnGUI las matrices de proyección (projectionMatrix) y vista (worldToCameraMatrix), obtenidas a través de la cámara. Luego, para cada objeto se obtiene la matriz modelo a través de localToWorldMatrix, aunque se podría calcular a mano siguiendo los pasos descritos en el ejercicio anterior, y se calculan para un vértice los resultados de aplicar las transformaciones sucesivas (de espacio local a mundo, cámara, espcio de recorte, viewport y pixeles de la pantalla).
 
+Además, muestra mediante gizmos el vértice (-0.5, 0.5, -0.5) de cada cubo
 
+## Ejercicio 18
+**Dibuja en un programa de edición gráfica o diagrama el recorrido de las coordenadas de un vértice específico del cubo rojo a lo largo del pipeline gráfico:** 
+
+    `Local → World → Camera/View → Clip Space → NDC → Viewport/Screen\`
+
+**Indica cómo cambia su valor en cada espacio y aplica la transformación manualmente a un punto (por ejemplo, el vértice (0.5, 0.5, 0.5)) registrando los resultados paso a paso.**
+
+---
+
+Para el punto (-0.5, 0.5, -0.5) del cubo rojo el script del ejercicio anterior obtuvo los siguientes resultados: ![imagen](Ejercicio18/Ejercicio18.png)
+
+Aplicando las operaciones manualmente se obtienen resultados muy parecidos, las diferencias se deben a la aproximación de los valores.
+
+![diagrama](Ejercicio18/PipelineCoordenadasClaro.png)
+
+## Ejercicio 19
+**En la escena del ejercicio 17, mueve o rota uno de los cubos y muestra cómo cambian los valores de su matriz de modelo. Rota la cámara y muestra cómo se modifica la matriz de vista. Cambia entre proyección ortográfica y perspectiva en tiempo de ejecución y compara las diferencias numéricas de los elementos de la matriz de proyección.**
+
+---

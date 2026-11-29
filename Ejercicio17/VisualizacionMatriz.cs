@@ -30,7 +30,7 @@ public class VisualizacionMatrices : MonoBehaviour
 
             printCubeInfo(red, x, y + 180, view, projection);
             printCubeInfo(green, Screen.width - 250, y, view, projection);
-            printCubeInfo(blue, Screen.width - 250, y + 150, view, projection);
+            printCubeInfo(blue, Screen.width - 250, y + 200, view, projection);
         }
     }
 
@@ -43,15 +43,35 @@ public class VisualizacionMatrices : MonoBehaviour
         GUI.Label(new Rect(x, y, 1000, 80), $"Modelo {cube.name}");
         GUI.Label(new Rect(x, y + 18, 1000, 80), model.ToString());
         
-        Vector3 v3 = cube.GetComponent<MeshFilter>().sharedMesh.vertices[0];
-        Vector4 vLocal = new Vector4(v3.x, v3.y, v3.z, 1f); // Se trabaja con coordenadas homogéneas
+        Vector3 v3 = cube.GetComponent<MeshFilter>().sharedMesh.vertices[5];
+        Vector4 vLocal = new Vector4(v3.x, v3.y, v3.z, 1f);
         Vector4 vWorld = model * vLocal;
         Vector4 vView  = view * vWorld;
         Vector4 vClip  = projection * vView;
+        Vector3 vNdc = new Vector3(vClip.x / vClip.w, vClip.y / vClip.w, vClip.z / vClip.w);
+        Vector2 vViewport = new Vector2((vNdc.x + 1f) * 0.5f, (vNdc.y + 1f) * 0.5f);
+        //Mapeo a Screen / Píxeles (rango [0, Screen.width/height])
+        Vector2 vScreen = new Vector2(vViewport.x * Screen.width, vViewport.y * Screen.height);
 
         GUI.Label(new Rect(x, y + 82, 1000, 25), $"Vertice local {v3}");
         GUI.Label(new Rect(x, y + 98, 1000, 25), $"Vertice en mundo {vWorld}");
         GUI.Label(new Rect(x, y + 114, 1000, 25), $"Vertice en la cámara {vView}");
         GUI.Label(new Rect(x, y + 130, 1000, 25), $"Vertice en la proyección {vClip}");
+        GUI.Label(new Rect(x, y + 146, 1000, 25), $"Vertice NDC {vNdc}");
+        GUI.Label(new Rect(x, y + 162, 1000, 25), $"Vertice en el viewport {vViewport}");
+        GUI.Label(new Rect(x, y + 178, 1000, 25), $"Vertice en pixeles {vScreen}");
+    }
+
+    // Muestra el vértice (-0.5, 0.5, -0.5) en los cubos
+    void OnDrawGizmos()
+    {
+        Vector3 vLocal = new Vector3(-0.5f, 0.5f, -0.5f);
+        Vector3 vWorldR = red.transform.localToWorldMatrix.MultiplyPoint3x4(vLocal);
+        Vector3 vWorldB = blue.transform.localToWorldMatrix.MultiplyPoint3x4(vLocal);
+        Vector3 vWorldG = green.transform.localToWorldMatrix.MultiplyPoint3x4(vLocal);
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawSphere(vWorldR, 0.08f);
+        Gizmos.DrawSphere(vWorldB, 0.08f);
+        Gizmos.DrawSphere(vWorldG, 0.08f);
     }
 }
