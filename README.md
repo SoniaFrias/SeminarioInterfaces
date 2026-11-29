@@ -104,7 +104,7 @@ Al cambiar la proyección de perspectiva a ortográfica se observan cambios sobr
 
 ![gif](Ejercicio19/Proyeccion.gif)
 
-El cambio de perspectiva en este caso afecta a toda la matriz ya que se construyen de manera diferente según el tipo. En el caso de la *perspectiva* se transforma utiliza un tronco de pirámide (frustum) y en el caso de la ortográfica una caja rectangular.
+El cambio de perspectiva en este caso afecta a toda la matriz ya que se construyen de manera diferente según el tipo. En el caso de la **perspectiva** se transforma utiliza un tronco de pirámide (frustum) y en el caso de la **ortográfica** una caja rectangular.
 
 ![perspectiva](Ejercicio19/image-perspectiva.png) ![ortografica](Ejercicio19/image-ortografica.png)
 
