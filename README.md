@@ -11,3 +11,36 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 
 * **Versión de Unity:** 6.6
 
+<details>
+  <summary><b>Índice de ejercicios</b></summary>
+  1. [Ejercicio 16](#Ejercicio-16)
+  2. [Ejercicio 17](#Ejercicio-17)
+</details>
+
+## Ejercicio 16
+**Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
+
+---
+
+La matriz de transformación de modelo se obtiene calculando el producto de matrices M=TRS, donde; T es la matriz de traslación; R la matriz de rotación que se calcula como el producto de las matrices individuales en los 3 ejes de rotación:  R = Ry x Rx x Rz ; S es la matriz de escala.
+
+Además, dado que el objeto para el que se quieren obtener las coordenadas no está girado en ningún eje, en ese caso concreto R es la matriz identidad I4x4.
+
+$$M = \underbrace{\begin{pmatrix} 1 & 0 & 0 & 3 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{T} \cdot \underbrace{\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{R = I} \cdot \underbrace{\begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}}_{S} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+
+Para obtener las coordenadas de un punto en el espacio mundial, se debe multiplicar M por el punto P. Al trabajar en coordenadas homogéneas, el punto está expresado en sus 3 coordenadas espaciales y una cuarta componente w añadida, cuyo valor tomará 1 si es un punto o 0 si es una dirección. Por tanto, el resultado para el punto (0.5, 0.5, 0.5) es:
+
+$$P_{mundo} = M \cdot P_{local} = \begin{pmatrix} 2 & 0 & 0 & 3 \\ 0 & 2 & 0 & 1 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 0.5 \\ 0.5 \\ 0.5 \\ 1 \end{pmatrix} = \begin{pmatrix} (2 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (3 \cdot 1) \\ (0 \cdot 0.5) + (2 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (2 \cdot 0.5) + (1 \cdot 1) \\ (0 \cdot 0.5) + (0 \cdot 0.5) + (0 \cdot 0.5) + (1 \cdot 1) \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \\ 2 \\ 1 \end{pmatrix}$$
+
+## Ejercicio 17
+**Crea una escena en Unity con los siguientes elementos: cámara principal, plano base (como suelo) y tres cubos de distinto color (rojo, verde, azul) colocados en posiciones distintas en el espacio. Realiza un script de depuración adjunto a la cámara que permita visualizar en consola o en pantalla las matrices de transformación (Model, View, Projection) y sus resultados aplicados sobre un vértice de cada cubo.**
+
+---
+
+Se ha creado la escena incluyendo la cámara, plano y los cubos, colocados en posiciones arbitrarias. 
+
+![imagen](Ejercicio17/ejercicio17.png)
+
+El [script](Ejercicio17/VisualizacionMatriz.cs) contiene las referencias a los 3 objetos y muestra por pantalla utilizando OnGUI las matrices de proyección (projectionMatrix) y vista (worldToCameraMatrix), obtenidas a través de la cámara. Luego, para cada objeto se obtiene la matriz modelo a través de localToWorldMatrix, aunque se podría calcular a mano siguiendo los pasos descritos en el ejercicio anterior, y se calculan para un vértice los resultados de aplicar las transformaciones sucesivas (de espacio local a mundo, cámara/vista y proyección/recorte).
+
+
