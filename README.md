@@ -14,10 +14,13 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 <details>
   <summary><b>Índice de ejercicios</b></summary>
 
-  1. [Ejercicio 16](#Ejercicio-16)
-  2. [Ejercicio 17](#Ejercicio-17)
-  3. [Ejercicio 18](#Ejercicio-18)
-  4. [Ejercicio 19](#Ejercicio-19)
+  1. [Ejercicio 1](#Ejercicio-1)
+  2. [Ejercicio 2](#Ejercicio-2)
+  3. [Ejercicio 3](#Ejercicio-3)
+  4. [Ejercicio 16](#Ejercicio-16)
+  5. [Ejercicio 17](#Ejercicio-17)
+  6. [Ejercicio 18](#Ejercicio-18)
+  7. [Ejercicio 19](#Ejercicio-19)
 
 </details>
 
@@ -26,7 +29,7 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 
 ---
 
-En Unity, las transformaciones geométricas de un objeto se gestionan principalmente mediante su componente `Transform`, que define su sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) frente al sistema de referencia mundial (la escena):
+En Unity, las transformaciones geométricas de un `GameObject` se gestionan principalmente mediante su componente `Transform`. Dependiendo de si operamos respecto al sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) o respecto al sistema de referencia mundial/global (ejes fijos de la escena), se utilizan las siguientes propiedades y métodos:
 
 * **Traslación:**
   * **Espacio global:** Se usa la propiedad `transform.position` para leer o fijar la posición en el mundo, o el método `transform.Translate(Vector3, Space.World)` para desplazarlo respecto a los ejes de la escena.
@@ -40,7 +43,86 @@ En Unity, las transformaciones geométricas de un objeto se gestionan principalm
   * **Espacio local:** Se modifica directamente mediante la propiedad `transform.localScale` (escalado respecto al padre).
   * **Espacio global:** Unity dispone de `transform.lossyScale`, pero es una propiedad de **solo lectura** que devuelve la escala global acumulada de la jerarquía.
 
+<p align="center">
+  <img width="485" height="210" alt="class-Transform-3" src="https://github.com/user-attachments/assets/dbfec24b-3731-49bd-a742-e2cffb99bb12" />
+</p>
+
 *Nota sobre objetos con `Rigidbody`:* Si el objeto tiene un componente `Rigidbody` y participa en la simulación física, en lugar de alterar `Transform` directamente se utilizan `rb.position`, `rb.rotation`, `rb.MovePosition()`, `rb.MoveRotation()` o fuerzas (`rb.AddForce()`, `rb.AddTorque()`) para no romper las colisiones.
+
+## Ejercicio 2
+**Supón que aplicas las siguientes dos secuencias de transformaciones a un objeto en Unity  mediante script:**
+* **Secuencia A: Escala el objeto al doble en el eje X (Vector3(2, 1, 1)) y posteriormente aplícale una rotación de 45º respecto al eje Z.**
+* **Secuencia B: Rota el objeto 4º respecto al eje Z y posteriormente aplícale un escalado al doble en el eje X (Vector3(2, 1, 1)).**
+
+---
+
+Al aplicar mediante script las dos secuencias propuestas sobre un objeto en Unity:
+
+* **Secuencia A:** Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2, 1, 1)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0, 0, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
+* **Secuencia B:** Se distinguen dos comportamientos según el sistema de referencia del escalado:
+  * *Escalado en espacio global (p. ej., escalando un objeto padre sin rotar):* El objeto gira primero 4º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular (cizallamiento).
+  * *Escalado local directo en Unity (`transform.localScale`):* Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local ya rotado, manteniendo los ángulos rectos con una inclinación de 4º.
+
+## Ejercicio 3
+**¿Obtendrías el mismo resultado en ambos casos? Justifica la respuesta geométricamente y mediante el álgebra matricial de transformaciones afines**
+
+---
+
+**No se obtiene el mismo resultado** en ambos casos. Esto se debe tanto a la diferencia de ángulos ($45^\circ$ frente a $4^\circ$) como al hecho fundamental de que **las transformaciones afines no son conmutativas** al combinar rotaciones y escalados no uniformes.
+
+### 1. Justificación geométrica
+* En la **Secuencia A**, el estiramiento se aplica antes de girar, alineado con los ejes naturales del objeto. Al rotarlo después $45^\circ$, la geometría gira rígidamente conservando la perpendicularidad de sus caras (un cuadrado se convierte en un rectángulo inclinado $45^\circ$).
+* En la **Secuencia B** (aplicando el escalado posterior en el espacio global), el giro inicial de $4^\circ$ desalinea los ejes del objeto respecto a los ejes del mundo. Al aplicar después un escalado no uniforme en el eje X global, los vértices se estiran horizontalmente según su posición en el mundo y no según la orientación del objeto, generando **cizallamiento (*shearing*)**: los ángulos rectos se deforman y la figura pasa a ser un romboide sesgado. *(Si se emplea `transform.localScale` en Unity, se evita el cizallamiento al escalar sobre el eje local rotado, pero sigue difiriendo de A en el ángulo final).*
+
+### 2. Justificación mediante álgebra matricial de transformaciones afines
+
+En coordenadas homogéneas ($4 \times 4$), las matrices de escalado $S(2, 1, 1)$ y de rotación respecto al eje Z, $R_z(\theta)$, son:
+
+$$
+S = \begin{bmatrix} 
+2 & 0 & 0 & 0 \\ 
+0 & 1 & 0 & 0 \\ 
+0 & 0 & 1 & 0 \\ 
+0 & 0 & 0 & 1 
+\end{bmatrix}
+\qquad
+R_z(\theta) = \begin{bmatrix} 
+\cos\theta & -\sin\theta & 0 & 0 \\ 
+\sin\theta & \cos\theta & 0 & 0 \\ 
+0 & 0 & 1 & 0 \\ 
+0 & 0 & 0 & 1 
+\end{bmatrix}
+$$
+
+Al concatenar transformaciones sobre un vértice columna $v$ (multiplicando de derecha a izquierda según el orden de aplicación), el producto de matrices **no es conmutativo** ($R_z \cdot S \neq S \cdot R_z$):
+
+**Matriz resultante de la Secuencia A** (primero $S$, después $R_z(45^\circ)$):
+
+$$
+M_A = R_z(45^\circ) \cdot S = \begin{bmatrix} 
+2\cos 45^\circ & -\sin 45^\circ & 0 & 0 \\ 
+2\sin 45^\circ & \cos 45^\circ & 0 & 0 \\ 
+0 & 0 & 1 & 0 \\ 
+0 & 0 & 0 & 1 
+\end{bmatrix}
+$$
+
+El factor de escala $2$ multiplica a la **primera columna** (escala el eje local X antes de rotar).
+
+**Matriz resultante de la Secuencia B en espacio global** (primero $R_z(4^\circ)$, después $S$):
+
+$$
+M_B = S \cdot R_z(4^\circ) = \begin{bmatrix} 
+2\cos 4^\circ & -2\sin 4^\circ & 0 & 0 \\ 
+\sin 4^\circ & \cos 4^\circ & 0 & 0 \\ 
+0 & 0 & 1 & 0 \\ 
+0 & 0 & 0 & 1 
+\end{bmatrix}
+$$
+
+El factor de escala $2$ multiplica a la **primera fila** (escala la coordenada X global tras haber aplicado la rotación).
+
+Dado que $M_A \neq M_B$ (incluso con el mismo ángulo $\theta$, $R_z(\theta) \cdot S \neq S \cdot R_z(\theta)$ al ser $S$ un escalado no uniforme), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
 
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
