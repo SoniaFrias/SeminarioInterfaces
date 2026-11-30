@@ -135,6 +135,24 @@ Según dónde esté el near plane:
 
 ![gif](Ejercicio5/ejercicio5.gif)
 
+## Ejercicio 10
+**¿Cómo puedes averiguar la matriz de proyección en perspectiva que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?**
+
+---
+
+Para obtener la matriz de proyección en **perspectiva** desde la API de Unity, la cámara debe estar configurada en modo perspectiva (`cam.orthographic == false`) y se consulta su propiedad:
+
+```csharp
+Matrix4x4 proj = cam.projectionMatrix;
+```
+
+Esta matriz de proyección $4 \times 4$ transforma las coordenadas desde el espacio de cámara (*View Space*) al espacio de recorte (*Clip Space*), proyectando el tronco de pirámide (*frustum*) definido por los parámetros de la cámara: `fieldOfView` (ángulo de apertura vertical: cuanto mayor es, más escena abarca pero más pequeños se ven los objetos), `aspect` (relación ancho/alto de la pantalla), `nearClipPlane` (plano de recorte cercano) y `farClipPlane` (plano de recorte lejano).
+
+Numéricamente, la matriz de proyección en perspectiva se distingue porque su **cuarta fila es $(0, 0, -1, 0)$**. Como en espacio de cámara los objetos visibles tienen profundidad negativa ($-z_{\text{view}}$), ese $-1$ la convierte en positiva y la almacena en la componente homogénea ($w = -z_{\text{view}}$). De esta forma, al aplicar después la división perspectiva —dividiendo $(x, y, z)$ entre $w$—, los objetos más alejados dividen sus coordenadas por un valor mayor y se proyectan más pequeños en pantalla.
+
+![gif](Ejercicio10/ProyeccionPerspectiva.gif)
+
+
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
 
