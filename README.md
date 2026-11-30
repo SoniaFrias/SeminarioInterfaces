@@ -129,11 +129,75 @@ Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura me
 Para esto ponemos una esfera a escala 2, ya que por defecto el diámetro mide 1, y de esta forma conseguimos que el radio mida 1, colocamos la cámara por ejemplo en (0,0,0) y la esfera en (0,0,5). La esfera ocupa en profundidad el intervalo `[d - radio, d + radio]`, donde d es la distancia del centro de la esfera a la cámara medida a lo largo del eje de la cámara.
 Según dónde esté el near plane:
 
+| Valor de near | Resultado |
+| ------------- | --------- |
 | near < d - r | La esfera se ve entera |
 | d - r < near < d + r | Recorte parcial |
 | near > d + r | Esfera totalmente fuera |
 
+En el código lo hacemos de esta forma para que la esfera quede recortada parcialmente y vemos como resultado un anillo:
+
+```csharp
+float d = Vector3.Dot(esfera.position - transform.position, transform.forward);
+cam.nearClipPlane = d - radio * 0.5f;   
+cam.farClipPlane  = d + 100f;
+```
+
+Vector3.Dot(..., transform.forward) proyecta el vector cámara→esfera sobre el eje de la cámara. Así d es la profundidad real, y funciona aunque la cámara esté rotada.
+nearClipPlane es la propiedad que fija el plano cercano.
+El far plane se mantiene siempre mayor que el near, para que el frustum sea válido.
+
 ![gif](Ejercicio5/ejercicio5.gif)
+
+## Ejercicio 6
+Sitúa la esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista para que quede completamente fuera de la vista por estar por delante del plano cercano.
+Es el mismo montaje que el ejercicio anterior, pero con el plano cercano más lejos que toda la esfera. Así la esfera queda entre la cámara y el near plane y se descarta entera. El código quedaría así:
+
+```csharp
+Camera cam = GetComponent<Camera>();
+float d = Vector3.Dot(esfera.position - transform.position, transform.forward);
+float radio = 1f;
+cam.nearClipPlane = d + radio + 0.5f;  
+cam.farClipPlane  = cam.nearClipPlane + 100f;
+```
+
+![gif](Ejercicio6/ejercicio6.gif)
+
+## Ejercicio 7
+¿Cómo puedes modificar por código el ángulo de visión de la cámara en proyección en perspectiva? ¿Qué efecto visual produce disminuir significativamente dicho ángulo compensándolo con el alejamiento físico de la cámara respecto al Objeto (efecto Dolly Zoom)?
+Por código podemos modificar el ángulo de visión de la siguiente manera:
+```csharp
+Camera.main.fieldOfView = 30f;
+```
+También se puede hacer con cam.focalLength si cam.usePhysicalProperties = true.
+
+![gif](Ejercicio7/ejercicio7_fov.gif)
+
+El efecto visual de reducir mucho el FOV equivale a un teleobjetivo. El objeto se ve más grande, la perspectiva se aplana (menos convergencia de líneas) y la profundidad se comprime, lo que hace que fondo y primer plano parecen más cercanos entre sí.
+
+![gif](Ejercicio7/ejercicio7_fov_reducido.gif)
+
+En cambio en el Dolly Zoom (efecto Vértigo) se reduce el FOV mientras se aleja la cámara para que el sujeto mantenga el mismo tamaño en pantalla. El sujeto no cambia, pero el fondo se "agranda" y se acerca, y la perspectiva se aplana. Da una sensación de distorsión del espacio.
+La relación que mantiene constante el tamaño del sujeto (ancho w) es:
+$d = w / (2 · tan(FOV/2))$
+
+![gif](Ejercicio7/ejercicio7_dolly_zoom.gif)
+
+## Ejercicio 8
+Es correcta la siguiente afirmación: "Para realizar la proyección al espacio 2D, en el inspector de la cámara, cambiaremos el valor de projection, asignándole el valor de orthographic". Indicar cómo se realiza esta misma operación desde un script en C#. 
+Es cierto que en el Inspector, en el componente Camera, se cambia Projection de Perspective a Orthographic, es la forma de obtener la proyección típica de juegos 2D. Sin embargo, la proyección a "espacio 2D" no es exclusiva de la ortográfica. Toda proyección (también la perspectiva) transforma el mundo 3D en una imagen 2D de pantalla. La ortográfica es una proyección paralela, no hay reducción de tamaño con la distancia. Al cambiar a ortográfica, el parámetro FOV deja de usarse y pasa a controlar la vista Size (orthographicSize, la mitad de la altura visible).
+Con script lo haríamos así:
+
+```csharp
+Camera cam = Camera.main;
+cam.orthographic = true;       
+cam.orthographicSize = 5f;
+```
+
+En el script no existe una propiedad "projection" con valor "orthographic", sino el booleano orthographic.
+
+![gif](Ejercicio8/ejercicio8.gif)
+
 
 ## Ejercicio 10
 **¿Cómo puedes averiguar la matriz de proyección en perspectiva que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?**
@@ -183,6 +247,24 @@ Además, es importante leer la matriz correspondiente al último frame renderiza
 
 - **Puede cambiar de un frame a otro:** si el jugador hace zoom, si se redimensiona la ventana del juego o si se cambia entre perspectiva y ortográfica en medio de la partida, la matriz de proyección cambia.
 - **Puede cambiar dentro del mismo frame:** todos los scripts ejecutan su `Update()` uno detrás de otro. Si se lee `cam.projectionMatrix` en `Update()`, puede que otro script (por ejemplo, uno que hace zoom al apuntar) modifique la cámara justo después en ese mismo frame antes de dibujar la imagen. Al leerla tras terminar el renderizado (`endCameraRendering` o `OnPostRender()`), se garantiza obtener los valores exactos que se acaban de usar para pintar la pantalla.
+
+## Ejercicio 13
+¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (CameraNiew space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
+La matriz se obtiene de esta forma:
+
+```csharp
+Matrix4x4 V = Camera.main.worldToCameraMatrix;
+```
+
+Lo cual equivale a esto:
+```csharp
+Matrix4x4 V = Matrix4x4.Scale(new Vector3(1, 1, -1)) * Camera.main.transform.worldToLocalMatrix;
+```
+
+Es decir, es la inversa de la transformación de la cámara (worldToLocalMatrix, que lleva de mundo a local de la cámara) con la Z invertida. Cambia el signo del eje Z porque el espacio mundial de Unity (y el local de los objetos) es de mano izquierda, con la cámara mirando hacia +Z y el espacio de vista usa la convención de OpenGL, de mano derecha, donde la cámara mira hacia -Z. Por eso worldToCameraMatrix incluye el escalado (1, 1, -1), por tanto un objeto situado delante de la cámara tiene Z negativa en el espacio de vista, aunque en el mundo esté en +Z respecto a ella. Por ejemplo si tenemos la cámara en el origen y un objeto en el mundo en (0, 0, 5), en el espacio de vista el objeto estará en (0, 0, -5).
+Matriz cámara obtenida con código anterior:
+
+![imagen](Ejercicio13/ejercicio13.png)
 
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
