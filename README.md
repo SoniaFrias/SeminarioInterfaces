@@ -175,6 +175,11 @@ Tanto para el modo en perspectiva como para el ortográfico, si queremos asegura
 - **Cuándo leerla según el Render Pipeline:** En proyectos con **URP o HDRP** (lo habitual en Unity 6), se captura suscribiéndose al evento `RenderPipelineManager.endCameraRendering` y comprobando que la cámara que ha terminado de renderizar es la nuestra. En proyectos con el **Built-in Render Pipeline**, basta con leerla dentro del método `OnPostRender()`.
 - **Matriz de cámara frente a matriz de GPU:** `cam.projectionMatrix` devuelve la matriz estándar de la cámara (en formato OpenGL). Si se necesita la matriz exacta adaptada a la tarjeta gráfica (DirectX, Vulkan o Metal), se utiliza `GL.GetGPUProjectionMatrix(cam.projectionMatrix, false)`.
 
+Además, es importante leer la matriz correspondiente al último frame renderizado por dos motivos:
+
+- **Puede cambiar de un frame a otro:** si el jugador hace zoom, si se redimensiona la ventana del juego o si se cambia entre perspectiva y ortográfica en medio de la partida, la matriz de proyección cambia.
+- **Puede cambiar dentro del mismo frame:** todos los scripts ejecutan su `Update()` uno detrás de otro. Si se lee `cam.projectionMatrix` en `Update()`, puede que otro script (por ejemplo, uno que hace zoom al apuntar) modifique la cámara justo después en ese mismo frame antes de dibujar la imagen. Al leerla tras terminar el renderizado (`endCameraRendering` o `OnPostRender()`), se garantiza obtener los valores exactos que se acaban de usar para pintar la pantalla.
+
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
 
