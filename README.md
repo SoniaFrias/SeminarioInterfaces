@@ -124,6 +124,17 @@ El factor de escala $2$ multiplica a la **primera fila** (escala la coordenada X
 
 Dado que $M_A \neq M_B$ (incluso con el mismo ángulo $\theta$, $R_z(\theta) \cdot S \neq S \cdot R_z(\theta)$ al ser $S$ un escalado no uniforme), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
 
+## Ejercicio 5
+Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (Near Clip Plane).
+Para esto ponemos una esfera a escala 2, ya que por defecto el diámetro mide 1, y de esta forma conseguimos que el radio mida 1, colocamos la cámara por ejemplo en (0,0,0) y la esfera en (0,0,5). La esfera ocupa en profundidad el intervalo `[d - radio, d + radio]`, donde d es la distancia del centro de la esfera a la cámara medida a lo largo del eje de la cámara.
+Según dónde esté el near plane:
+
+| near < d - r | La esfera se ve entera |
+| d - r < near < d + r | Recorte parcial |
+| near > d + r | Esfera totalmente fuera |
+
+![gif](Ejercicio5/ejercicio5.gif)
+
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
 
