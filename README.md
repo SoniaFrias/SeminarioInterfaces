@@ -21,6 +21,27 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 
 </details>
 
+## Ejercicio 1
+**¿Qué funciones y propiedades se pueden usar en los scripts de Unity para llevar a cabo traslaciones, rotaciones y escalados tanto en espacio local como en espacio global?**
+
+---
+
+En Unity, las transformaciones geométricas de un objeto se gestionan principalmente mediante su componente `Transform`, que define su sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) frente al sistema de referencia mundial (la escena):
+
+* **Traslación:**
+  * **Espacio global:** Se usa la propiedad `transform.position` para leer o fijar la posición en el mundo, o el método `transform.Translate(Vector3, Space.World)` para desplazarlo respecto a los ejes de la escena.
+  * **Espacio local:** Se emplea `transform.localPosition` (posición relativa al objeto padre) o `transform.Translate(Vector3, Space.Self)` para moverlo siguiendo su propia orientación.
+
+* **Rotación:**
+  * **Espacio global:** Se utilizan `transform.rotation` (cuaterniones) o `transform.eulerAngles` (grados) para fijar la orientación mundial, y `transform.Rotate(Vector3, Space.World)` para giros incrementales sobre los ejes de la escena.
+  * **Espacio local:** Se recurre a `transform.localRotation` o `transform.localEulerAngles` (rotación respecto al padre), y a `transform.Rotate(Vector3, Space.Self)` para rotar sobre los propios ejes del objeto.
+
+* **Escalado:**
+  * **Espacio local:** Se modifica directamente mediante la propiedad `transform.localScale` (escalado respecto al padre).
+  * **Espacio global:** Unity dispone de `transform.lossyScale`, pero es una propiedad de **solo lectura** que devuelve la escala global acumulada de la jerarquía.
+
+*Nota sobre objetos con `Rigidbody`:* Si el objeto tiene un componente `Rigidbody` y participa en la simulación física, en lugar de alterar `Transform` directamente se utilizan `rb.position`, `rb.rotation`, `rb.MovePosition()`, `rb.MoveRotation()` o fuerzas (`rb.AddForce()`, `rb.AddTorque()`) para no romper las colisiones.
+
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
 
