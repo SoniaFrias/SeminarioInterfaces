@@ -140,18 +140,40 @@ Según dónde esté el near plane:
 
 ---
 
-Para obtener la matriz de proyección en **perspectiva** desde la API de Unity, la cámara debe estar configurada en modo perspectiva (`cam.orthographic == false`) y se consulta su propiedad:
+Para obtener la matriz de proyección en perspectiva desde un script en Unity, la cámara debe estar en modo perspectiva (`cam.orthographic == false`) y se accede a su propiedad `projectionMatrix`:
 
 ```csharp
 Matrix4x4 proj = cam.projectionMatrix;
 ```
 
-Esta matriz de proyección $4 \times 4$ transforma las coordenadas desde el espacio de cámara (*View Space*) al espacio de recorte (*Clip Space*), proyectando el tronco de pirámide (*frustum*) definido por los parámetros de la cámara: `fieldOfView` (ángulo de apertura vertical: cuanto mayor es, más escena abarca pero más pequeños se ven los objetos), `aspect` (relación ancho/alto de la pantalla), `nearClipPlane` (plano de recorte cercano) y `farClipPlane` (plano de recorte lejano).
+Esta matriz $4 \times 4$ se encarga de pasar los puntos desde el espacio de cámara (*View Space*) al espacio de recorte (*Clip Space*). Sus valores dependen de los parámetros de la cámara: el `fieldOfView` (ángulo de apertura: cuanto mayor es, más escena abarca pero más pequeños se ven los objetos), el `aspect` (relación entre el ancho y el alto de la pantalla), el `nearClipPlane` (plano cercano) y el `farClipPlane` (plano lejano).
 
-Numéricamente, la matriz de proyección en perspectiva se distingue porque su **cuarta fila es $(0, 0, -1, 0)$**. Como en espacio de cámara los objetos visibles tienen profundidad negativa ($-z_{\text{view}}$), ese $-1$ la convierte en positiva y la almacena en la componente homogénea ($w = -z_{\text{view}}$). De esta forma, al aplicar después la división perspectiva —dividiendo $(x, y, z)$ entre $w$—, los objetos más alejados dividen sus coordenadas por un valor mayor y se proyectan más pequeños en pantalla.
+En esta matriz, la última fila es siempre `(0, 0, -1, 0)`. Esto es porque ese `-1` coge la profundidad negativa de la cámara, la pasa a positivo y la guarda en la componente `w`. Así, cuando luego se dividen las coordenadas (x,y,z) entre `w`, los objetos más lejanos se dividen entre un número más grande y se dibujan más pequeños en pantalla.
 
 ![gif](Ejercicio10/ProyeccionPerspectiva.gif)
 
+## Ejercicio 11
+**¿Cómo puedes averiguar la matriz de proyección ortográfica que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?**
+
+---
+
+Para conseguir la matriz de proyección ortográfica se utiliza la misma propiedad `cam.projectionMatrix`, pero asegurándonos de que la cámara tenga activado el modo ortográfico (`cam.orthographic = true`):
+
+```csharp
+cam.orthographic = true;
+Matrix4x4 orthoProj = cam.projectionMatrix;
+```
+
+En este caso, en lugar del `fieldOfView`, el tamaño del área visible se controla con `orthographicSize` (además del `aspect` y los planos cercano y lejano). A diferencia de la perspectiva, su última fila es siempre `(0, 0, 0, 1)`. Esto es porque al mantener `w = 1`, las coordenadas no se encogen según la distancia y todos los objetos conservan el mismo tamaño en pantalla estén cerca o lejos.
+
+![gif](Ejercicio11/ProyeccionOrtografica.gif)
+
+---
+
+Tanto para el modo en perspectiva como para el ortográfico, si queremos asegurarnos de leer exactamente la matriz usada en el **último frame renderizado**, hay que tener en cuenta dos detalles:
+
+- **Cuándo leerla según el Render Pipeline:** En proyectos con **URP o HDRP** (lo habitual en Unity 6), se captura suscribiéndose al evento `RenderPipelineManager.endCameraRendering` y comprobando que la cámara que ha terminado de renderizar es la nuestra. En proyectos con el **Built-in Render Pipeline**, basta con leerla dentro del método `OnPostRender()`.
+- **Matriz de cámara frente a matriz de GPU:** `cam.projectionMatrix` devuelve la matriz estándar de la cámara (en formato OpenGL). Si se necesita la matriz exacta adaptada a la tarjeta gráfica (DirectX, Vulkan o Metal), se utiliza `GL.GetGPUProjectionMatrix(cam.projectionMatrix, false)`.
 
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
