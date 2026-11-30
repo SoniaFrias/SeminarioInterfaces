@@ -150,7 +150,9 @@ Esta matriz $4 \times 4$ se encarga de pasar los puntos desde el espacio de cám
 
 En esta matriz, la última fila es siempre `(0, 0, -1, 0)`. Esto es porque ese `-1` coge la profundidad negativa de la cámara, la pasa a positivo y la guarda en la componente `w`. Así, cuando luego se dividen las coordenadas (x,y,z) entre `w`, los objetos más lejanos se dividen entre un número más grande y se dibujan más pequeños en pantalla.
 
-![gif](Ejercicio10/ProyeccionPerspectiva.gif)
+<p align="center">
+  <img src="Ejercicio10/ejercicio10.gif" alt="Proyección en perspectiva" />
+</p>
 
 ## Ejercicio 11
 **¿Cómo puedes averiguar la matriz de proyección ortográfica que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?**
@@ -166,7 +168,9 @@ Matrix4x4 orthoProj = cam.projectionMatrix;
 
 En este caso, en lugar del `fieldOfView`, el tamaño del área visible se controla con `orthographicSize` (además del `aspect` y los planos cercano y lejano). A diferencia de la perspectiva, su última fila es siempre `(0, 0, 0, 1)`. Esto es porque al mantener `w = 1`, las coordenadas no se encogen según la distancia y todos los objetos conservan el mismo tamaño en pantalla estén cerca o lejos.
 
-![gif](Ejercicio11/ProyeccionOrtografica.gif)
+<p align="center">
+  <img src="Ejercicio11/ejercicio11.gif" alt="Proyección ortográfica" />
+</p>
 
 ---
 
