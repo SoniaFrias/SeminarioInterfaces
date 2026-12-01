@@ -267,6 +267,12 @@ En la matriz resultante, la cuarta columna indica la posición del objeto en el 
   <img src="Ejercicio12/Ejercicio12.gif" alt="Matriz localToWorldMatrix" />
 </p>
 
+Para apreciar mejor los cambios  en cada columna y fila, en el siguiente GIF se muestra la matriz mientras se modifican la posición, la rotación y la escala del cubo:
+
+<p align="center">
+  <img src="Ejercicio12/Ejercicio12_tabla.gif" alt="Detalle ampliado de localToWorldMatrix" />
+</p>
+
 ## Ejercicio 13
 ¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (CameraNiew space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
 La matriz se obtiene de esta forma:
