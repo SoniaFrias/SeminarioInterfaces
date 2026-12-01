@@ -248,6 +248,25 @@ Además, es importante leer la matriz correspondiente al último frame renderiza
 - **Puede cambiar de un frame a otro:** si el jugador hace zoom, si se redimensiona la ventana del juego o si se cambia entre perspectiva y ortográfica en medio de la partida, la matriz de proyección cambia.
 - **Puede cambiar dentro del mismo frame:** todos los scripts ejecutan su `Update()` uno detrás de otro. Si se lee `cam.projectionMatrix` en `Update()`, puede que otro script (por ejemplo, uno que hace zoom al apuntar) modifique la cámara justo después en ese mismo frame antes de dibujar la imagen. Al leerla tras terminar el renderizado (`endCameraRendering` o `OnPostRender()`), se garantiza obtener los valores exactos que se acaban de usar para pintar la pantalla.
 
+## Ejercicio 12
+**¿Cómo puedes obtener la matriz de transformación entre el sistema de coordenadas local de un objeto y el sistema mundial (World)?**
+
+---
+
+Para obtener la matriz que pasa un punto del sistema de coordenadas local de un objeto al sistema mundial (la matriz de modelo $M$), se accede a la propiedad `localToWorldMatrix` de su componente `Transform`:
+
+```csharp
+Matrix4x4 modelMatrix = transform.localToWorldMatrix;
+```
+
+Esta matriz $4 \times 4$ es de solo lectura y Unity la calcula automáticamente combinando la traslación, rotación y escala del objeto ($M = T \cdot R \cdot S$). Además, si el objeto es hijo de otro en la jerarquía de la escena, Unity ya tiene en cuenta las transformaciones de todos sus padres para devolver la conversión directa al espacio mundial.
+
+En la matriz resultante, la cuarta columna indica la posición del objeto en el mundo, mientras que el bloque superior izquierdo de $3 \times 3$ recoge su rotación y su escala. Si en algún momento se necesitase hacer el paso contrario (de mundo a local), Unity dispone de la propiedad inversa `transform.worldToLocalMatrix`.
+
+<p align="center">
+  <img src="Ejercicio12/Ejercicio12.gif" alt="Matriz localToWorldMatrix" />
+</p>
+
 ## Ejercicio 13
 ¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (CameraNiew space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
 La matriz se obtiene de esta forma:
