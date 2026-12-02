@@ -17,10 +17,15 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
   1. [Ejercicio 1](#Ejercicio-1)
   2. [Ejercicio 2](#Ejercicio-2)
   3. [Ejercicio 3](#Ejercicio-3)
-  4. [Ejercicio 16](#Ejercicio-16)
-  5. [Ejercicio 17](#Ejercicio-17)
-  6. [Ejercicio 18](#Ejercicio-18)
-  7. [Ejercicio 19](#Ejercicio-19)
+  4. [Ejercicio 10](#ejercicio-10)
+  5. [Ejercicio 11](#ejercicio-11)
+  6. [Ejercicio 12](#ejercicio-12)
+  7. [Ejercicio 14](#ejercicio-14)
+  8. [Ejercicio 15](#ejercicio-15)
+  5. [Ejercicio 16](#Ejercicio-16)
+  6. [Ejercicio 17](#Ejercicio-17)
+  7. [Ejercicio 18](#Ejercicio-18)
+  8. [Ejercicio 19](#Ejercicio-19)
 
 </details>
 
