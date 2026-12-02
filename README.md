@@ -321,6 +321,31 @@ Se pueden observar los valores obtenidos para `Cubo1` en la siguientes tablas :
   <img src="Ejercicio14/Tabla2_14.png" alt="Matrices Projection y MVP de Cubo1" width="45%" />
 </p>
 
+## Ejercicio 15
+**Aplica una rotación en el Start de uno de los objetos de la escena y muestra en la consola o pantalla la matriz de cambio al sistema de referencias mundial resultante.**
+
+---
+
+Para este ejercicio se ha añadido el script [RotacionStart.cs](Ejercicio15/RotacionStart.cs) a `Cubo1`. Dentro de `Start()`, primero se guarda la matriz `transform.localToWorldMatrix` inicial para poder compararla, luego se aplica una rotación de $45^\circ$ en el eje Y mediante `transform.Rotate()` y, por último, se vuelve a leer la matriz resultante:
+
+```csharp
+transform.Rotate(AngulosRotacion);
+_matrizDespues = transform.localToWorldMatrix;
+```
+
+Los resultados se muestran tanto por consola (`Debug.Log`) como en pantalla mediante `OnGUI`. Al comparar ambas matrices se observa que la cuarta columna (la posición del objeto) no cambia al no haber desplazamiento, mientras que la submatriz superior izquierda de $3 \times 3$ pasa de la matriz identidad a la matriz de rotación sobre el eje Y ($R_y(45^\circ)$), con los valores $\cos(45^\circ) \approx 0.707$ y $\pm\sin(45^\circ) \approx \pm 0.707$ en las filas y columnas de $X$ y $Z$.
+
+<p align="center">
+  <img src="Ejercicio15/Ejercicio15.gif" alt="Matriz localToWorldMatrix tras rotación en Start" />
+</p>
+
+Se pueden observar los valores obtenidos para `Cubo1` en la siguientes tablas :
+
+<p align="center">
+  <img src="Ejercicio15/Ejercicio15_Tabla1.png" alt="Matrices Model y View de Cubo1" width="45%" />
+  <img src="Ejercicio15/Ejercicio15_Tabla2.png" alt="Matrices Projection y MVP de Cubo1" width="45%" />
+</p>
+
 ## Ejercicio 16
 **Explicita la matriz de transformación de modelo (M) 4x4 correspondiente a un Objeto cuyo Transform en el Inspector indica: Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2). Realiza la multiplicación matricial sobre el punto local P = (0.5, 0.5, 0.5) para obtener sus coordenadas en el espacio del mundo**.
 
