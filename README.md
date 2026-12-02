@@ -303,9 +303,9 @@ Matriz cámara obtenida con código anterior:
 
 Para calcular la matriz completa MVP (que permite pasar directamente un vértice desde el espacio local del objeto al espacio de recorte en una sola operación), se obtienen las tres matrices del pipeline desde la API de Unity:
 
-- **Matriz de Modelo ($M$):** `_objetoObjetivo.localToWorldMatrix`, que pasa del espacio local al mundial.
-- **Matriz de Vista ($V$):** `_camara.worldToCameraMatrix`, que pasa del espacio mundial al de la cámara.
-- **Matriz de Proyección ($P$):** `_camara.projectionMatrix`, que proyecta al espacio de recorte (*Clip Space*).
+- **Matriz de Modelo ($M$):** `objetoObjetivo.localToWorldMatrix`, que pasa del espacio local al mundial.
+- **Matriz de Vista ($V$):** `camara.worldToCameraMatrix`, que pasa del espacio mundial al de la cámara.
+- **Matriz de Proyección ($P$):** `camara.projectionMatrix`, que proyecta al espacio de recorte (*Clip Space*).
 
 Aunque las transformaciones se aplican en orden Modelo, Vista y Proyección, en Unity se trabaja con vectores columna, por lo que las matrices se multiplican de derecha a izquierda:
 
@@ -319,7 +319,7 @@ De esta forma, al multiplicar la matriz resultante por un punto local, primero s
   <img src="Ejercicio14/Ejercicio14.gif" alt="Matriz MVP en consola" />
 </p>
 
-Se pueden observar los valores obtenidos para `Cubo1` en la siguientes tablas :
+Se pueden observar los valores obtenidos para `Cubo1` en las siguientes tablas :
 
 <p align="center">
   <img src="Ejercicio14/Tabla1_14.png" alt="Matrices Model y View de Cubo1" width="45%" />
@@ -344,7 +344,7 @@ Los resultados se muestran tanto por consola (`Debug.Log`) como en pantalla medi
   <img src="Ejercicio15/Ejercicio15.gif" alt="Matriz localToWorldMatrix tras rotación en Start" />
 </p>
 
-Se pueden observar los valores obtenidos para `Cubo1` en la siguientes tablas :
+Se pueden observar los valores obtenidos para `Cubo1` en las siguientes tablas :
 
 <p align="center">
   <img src="Ejercicio15/Ejercicio15_Tabla1.png" alt="Matrices Model y View de Cubo1" width="45%" />
