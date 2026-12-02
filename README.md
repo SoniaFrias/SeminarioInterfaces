@@ -14,18 +14,23 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 <details>
   <summary><b>Índice de ejercicios</b></summary>
 
-  1. [Ejercicio 1](#Ejercicio-1)
-  2. [Ejercicio 2](#Ejercicio-2)
-  3. [Ejercicio 3](#Ejercicio-3)
-  4. [Ejercicio 10](#ejercicio-10)
-  5. [Ejercicio 11](#ejercicio-11)
-  6. [Ejercicio 12](#ejercicio-12)
-  7. [Ejercicio 14](#ejercicio-14)
-  8. [Ejercicio 15](#ejercicio-15)
-  5. [Ejercicio 16](#Ejercicio-16)
-  6. [Ejercicio 17](#Ejercicio-17)
-  7. [Ejercicio 18](#Ejercicio-18)
-  8. [Ejercicio 19](#Ejercicio-19)
+1. [Ejercicio 1](#ejercicio-1)
+2. [Ejercicio 2](#ejercicio-2)
+3. [Ejercicio 3](#ejercicio-3)
+4. [Ejercicio 5](#ejercicio-5)
+5. [Ejercicio 6](#ejercicio-6)
+6. [Ejercicio 7](#ejercicio-7)
+7. [Ejercicio 8](#ejercicio-8)
+8. [Ejercicio 10](#ejercicio-10)
+9. [Ejercicio 11](#ejercicio-11)
+10. [Ejercicio 12](#ejercicio-12)
+11. [Ejercicio 13](#ejercicio-13)
+12. [Ejercicio 14](#ejercicio-14)
+13. [Ejercicio 15](#ejercicio-15)
+14. [Ejercicio 16](#ejercicio-16)
+15. [Ejercicio 17](#ejercicio-17)
+16. [Ejercicio 18](#ejercicio-18)
+17. [Ejercicio 19](#ejercicio-19)
 
 </details>
 
