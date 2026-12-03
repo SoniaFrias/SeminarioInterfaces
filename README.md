@@ -73,7 +73,7 @@ Al aplicar las dos secuencias sobre un objeto:
 * **Secuencia A** (cubo rojo): Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2f, 1f, 1f)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0f, 0f, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
 * **Secuencia B:** Se distinguen dos comportamientos según el sistema de referencia del escalado:
   * Escalado en espacio global (escalando un objeto padre sin rotar, cubo azul): El objeto gira primero 45º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular (cizallamiento).
-  * Escalado local directo en Unity (cubo verde): Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local antes de aplicar la rotación, , dando exactamente el mismo resultado visual que la Secuencia A (un rectángulo inclinado 45º con sus ángulos rectos intactos).
+  * Escalado local directo en Unity (cubo verde): Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local antes de aplicar la rotación, dando exactamente el mismo resultado visual que la Secuencia A (un rectángulo inclinado 45º con sus ángulos rectos intactos).
   ![alt text](Ejercicio2/ejercicio2.png)
 
 ## Ejercicio 3
@@ -139,7 +139,7 @@ Dado que $M_A \neq M_B$ (al ser $S$ un escalado no uniforme, $$R_z(45^\circ) \cd
 ), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
 
 ## Ejercicio 4
-** **Dado un objeto con Position (2, 0, -5) y Rotation (0, 90, 0) en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como *P_local* = (1, 1, 1)? Indica la función específica de Unity que realiza esta operación.**
+**Dado un objeto con Position (2, 0, -5) y Rotation (0, 90, 0) en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como *P_local* = (1, 1, 1)? Indica la función específica de Unity que realiza esta operación.**
 
 ---
 
