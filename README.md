@@ -39,7 +39,7 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 
 ---
 
-En Unity, las transformaciones geométricas de un `GameObject` se gestionan principalmente mediante su componente `Transform`. Dependiendo de si operamos respecto al sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) o respecto al sistema de referencia mundial/global (ejes fijos de la escena), se utilizan las siguientes propiedades y métodos:
+Las transformaciones geométricas de un `GameObject` se gestionan principalmente mediante su componente `Transform`. Dependiendo de si operamos respecto al sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) o respecto al sistema de referencia mundial/global (ejes fijos de la escena), se utilizan las siguientes propiedades y métodos:
 
 * **Traslación:**
   * **Espacio global:** Se usa la propiedad `transform.position` para leer o fijar la posición en el mundo, o el método `transform.Translate(Vector3, Space.World)` para desplazarlo respecto a los ejes de la escena.
@@ -57,28 +57,30 @@ En Unity, las transformaciones geométricas de un `GameObject` se gestionan prin
   <img width="485" height="210" alt="class-Transform-3" src="https://github.com/user-attachments/assets/dbfec24b-3731-49bd-a742-e2cffb99bb12" />
 </p>
 
-*Nota sobre objetos con `Rigidbody`:* Si el objeto tiene un componente `Rigidbody` y participa en la simulación física, en lugar de alterar `Transform` directamente se utilizan `rb.position`, `rb.rotation`, `rb.MovePosition()`, `rb.MoveRotation()` o fuerzas (`rb.AddForce()`, `rb.AddTorque()`) para no romper las colisiones.
+>*Nota sobre objetos con `Rigidbody`:* Si el objeto tiene un componente `Rigidbody` y participa en la simulación física, en lugar de alterar `Transform` directamente se utilizan `rb.position`, `rb.rotation`, `rb.MovePosition()`, `rb.MoveRotation()` o fuerzas (`rb.AddForce()`, `rb.AddTorque()`) para no romper las colisiones.
 
 ## Ejercicio 2
 **Supón que aplicas las siguientes dos secuencias de transformaciones a un objeto en Unity  mediante script:**
 * **Secuencia A: Escala el objeto al doble en el eje X (Vector3(2, 1, 1)) y posteriormente aplícale una rotación de 45º respecto al eje Z.**
-* **Secuencia B: Rota el objeto 4º respecto al eje Z y posteriormente aplícale un escalado al doble en el eje X (Vector3(2, 1, 1)).**
+* **Secuencia B: Rota el objeto 45º respecto al eje Z y posteriormente aplícale un escalado al doble en el eje X (Vector3(2, 1, 1)).**
 
 ---
 
-Al aplicar mediante script las dos secuencias propuestas sobre un objeto en Unity:
+Al aplicar las dos secuencias sobre un objeto:
 
-* **Secuencia A:** Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2, 1, 1)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0, 0, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
+* **Secuencia A** (cubo rojo): Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2, 1, 1)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0, 0, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
 * **Secuencia B:** Se distinguen dos comportamientos según el sistema de referencia del escalado:
-  * *Escalado en espacio global (p. ej., escalando un objeto padre sin rotar):* El objeto gira primero 4º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular (cizallamiento).
-  * *Escalado local directo en Unity (`transform.localScale`):* Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local ya rotado, manteniendo los ángulos rectos con una inclinación de 4º.
+  * Escalado en espacio global (escalando un objeto padre sin rotar, cubo azul): El objeto gira primero 45º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular.
+  * Escalado local directo en Unity (cubo verde): Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local antes de aplicar la rotación, manteniendo los ángulos rectos con una inclinación de 45º.
+
+  ![alt text](Ejercicio2/image.png)
 
 ## Ejercicio 3
 **¿Obtendrías el mismo resultado en ambos casos? Justifica la respuesta geométricamente y mediante el álgebra matricial de transformaciones afines**
 
 ---
 
-**No se obtiene el mismo resultado** en ambos casos. Esto se debe tanto a la diferencia de ángulos ($45^\circ$ frente a $4^\circ$) como al hecho fundamental de que **las transformaciones afines no son conmutativas** al combinar rotaciones y escalados no uniformes.
+No se obtiene el mismo resultado ya que las transformaciones no son conmutativas al combinar rotaciones y escalados.
 
 ### 1. Justificación geométrica
 * En la **Secuencia A**, el estiramiento se aplica antes de girar, alineado con los ejes naturales del objeto. Al rotarlo después $45^\circ$, la geometría gira rígidamente conservando la perpendicularidad de sus caras (un cuadrado se convierte en un rectángulo inclinado $45^\circ$).
