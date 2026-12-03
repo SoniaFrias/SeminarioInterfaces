@@ -42,19 +42,19 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 Las transformaciones geométricas de un `GameObject` se gestionan principalmente mediante su componente `Transform`. Dependiendo de si operamos respecto al sistema de referencia local (ejes `right`, `up`, `forward` respecto a su padre) o respecto al sistema de referencia mundial/global (ejes fijos de la escena), se utilizan las siguientes propiedades y métodos:
 
 * **Traslación:**
-  * **Espacio global:** Se usa la propiedad `transform.position` para leer o fijar la posición en el mundo, o el método `transform.Translate(Vector3, Space.World)` para desplazarlo respecto a los ejes de la escena.
   * **Espacio local:** Se emplea `transform.localPosition` (posición relativa al objeto padre) o `transform.Translate(Vector3, Space.Self)` para moverlo siguiendo su propia orientación.
+  * **Espacio global:** Se usa la propiedad `transform.position` para leer o fijar la posición en el mundo, o el método `transform.Translate(Vector3, Space.World)` para desplazarlo respecto a los ejes de la escena.
 
 * **Rotación:**
-  * **Espacio global:** Se utilizan `transform.rotation` (cuaterniones) o `transform.eulerAngles` (grados) para fijar la orientación mundial, y `transform.Rotate(Vector3, Space.World)` para giros incrementales sobre los ejes de la escena.
   * **Espacio local:** Se recurre a `transform.localRotation` o `transform.localEulerAngles` (rotación respecto al padre), y a `transform.Rotate(Vector3, Space.Self)` para rotar sobre los propios ejes del objeto.
+  * **Espacio global:** Se utilizan `transform.rotation` (cuaterniones) o `transform.eulerAngles` (grados) para fijar la orientación mundial, y `transform.Rotate(Vector3, Space.World)` para giros incrementales sobre los ejes de la escena.
 
 * **Escalado:**
   * **Espacio local:** Se modifica directamente mediante la propiedad `transform.localScale` (escalado respecto al padre).
   * **Espacio global:** Unity dispone de `transform.lossyScale`, pero es una propiedad de **solo lectura** que devuelve la escala global acumulada de la jerarquía.
 
 <p align="center">
-  <img width="485" height="210" alt="class-Transform-3" src="https://github.com/user-attachments/assets/dbfec24b-3731-49bd-a742-e2cffb99bb12" />
+  <img src="Ejercicio1/ejercicio1.jpg" alt="Transformaciones geometricas" />  
 </p>
 
 >*Nota sobre objetos con `Rigidbody`:* Si el objeto tiene un componente `Rigidbody` y participa en la simulación física, en lugar de alterar `Transform` directamente se utilizan `rb.position`, `rb.rotation`, `rb.MovePosition()`, `rb.MoveRotation()` o fuerzas (`rb.AddForce()`, `rb.AddTorque()`) para no romper las colisiones.
@@ -68,23 +68,22 @@ Las transformaciones geométricas de un `GameObject` se gestionan principalmente
 
 Al aplicar las dos secuencias sobre un objeto:
 
-* **Secuencia A** (cubo rojo): Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2, 1, 1)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0, 0, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
+* **Secuencia A** (cubo rojo): Primero se duplica la longitud del objeto sobre su eje X (`transform.localScale = new Vector3(2f, 1f, 1f)`) y, posteriormente, al objeto ya alargado se aplica una rotación de 45º alrededor del eje Z (`transform.Rotate(0f, 0f, 45f)`).  Como resultado, conserva su forma rectangular proporcionada, simplemente inclinada 45º.
 * **Secuencia B:** Se distinguen dos comportamientos según el sistema de referencia del escalado:
-  * Escalado en espacio global (escalando un objeto padre sin rotar, cubo azul): El objeto gira primero 45º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular.
-  * Escalado local directo en Unity (cubo verde): Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local antes de aplicar la rotación, manteniendo los ángulos rectos con una inclinación de 45º.
-
-  ![alt text](Ejercicio2/image.png)
+  * Escalado en espacio global (escalando un objeto padre sin rotar, cubo azul): El objeto gira primero 45º y después se estira al doble respecto al eje X fijo de la escena, provocando una deformación angular (cizallamiento).
+  * Escalado local directo en Unity (cubo verde): Unity reconstruye internamente la matriz de transformación siempre en el orden fijo Escala $\rightarrow$ Rotación $\rightarrow$ Traslación ($M = T \cdot R \cdot S$), por lo que `localScale` actúa sobre el eje X local antes de aplicar la rotación, , dando exactamente el mismo resultado visual que la Secuencia A (un rectángulo inclinado 45º con sus ángulos rectos intactos).
+  ![alt text](Ejercicio2/ejercicio2.png)
 
 ## Ejercicio 3
 **¿Obtendrías el mismo resultado en ambos casos? Justifica la respuesta geométricamente y mediante el álgebra matricial de transformaciones afines**
 
 ---
 
-No se obtiene el mismo resultado ya que las transformaciones no son conmutativas al combinar rotaciones y escalados.
+**No se obtiene el mismo resultado** en ambos casos (salvo si se escala localmente la secuencia B en Unity, donde el motor reordena las operaciones internamente). Matemáticamente, el resultado es distinto porque **las transformaciones afines no son conmutativas** cuando se combinan rotaciones y escalados no uniformes.
 
 ### 1. Justificación geométrica
-* En la **Secuencia A**, el estiramiento se aplica antes de girar, alineado con los ejes naturales del objeto. Al rotarlo después $45^\circ$, la geometría gira rígidamente conservando la perpendicularidad de sus caras (un cuadrado se convierte en un rectángulo inclinado $45^\circ$).
-* En la **Secuencia B** (aplicando el escalado posterior en el espacio global), el giro inicial de $4^\circ$ desalinea los ejes del objeto respecto a los ejes del mundo. Al aplicar después un escalado no uniforme en el eje X global, los vértices se estiran horizontalmente según su posición en el mundo y no según la orientación del objeto, generando **cizallamiento (*shearing*)**: los ángulos rectos se deforman y la figura pasa a ser un romboide sesgado. *(Si se emplea `transform.localScale` en Unity, se evita el cizallamiento al escalar sobre el eje local rotado, pero sigue difiriendo de A en el ángulo final).*
+- En la **Secuencia A**, el estiramiento se aplica antes de girar, alineado con los ejes naturales del objeto. Al rotarlo después 45º, la geometría gira rígidamente conservando la perpendicularidad de sus caras (un cuadrado se convierte en un rectángulo inclinado 45º).
+- En la **Secuencia B** (aplicando el escalado posterior en el espacio global), el giro inicial de 45º desalinea los ejes del objeto respecto a los ejes del mundo. Al aplicar después un escalado no uniforme en el eje X global, los vértices se estiran horizontalmente según su posición en el mundo y no según la orientación del objeto, generando **cizallamiento**: los ángulos rectos se deforman y la figura pasa a ser un romboide sesgado. *(Si en Unity se emplea `transform.localScale`, se evita el cizallamiento porque el motor escala sobre los ejes locales del objeto, obteniendo el mismo resultado que en A).*
 
 ### 2. Justificación mediante álgebra matricial de transformaciones afines
 
@@ -108,7 +107,7 @@ $$
 
 Al concatenar transformaciones sobre un vértice columna $v$ (multiplicando de derecha a izquierda según el orden de aplicación), el producto de matrices **no es conmutativo** ($R_z \cdot S \neq S \cdot R_z$):
 
-**Matriz resultante de la Secuencia A** (primero $S$, después $R_z(45^\circ)$):
+**Matriz resultante de la Secuencia A** (primero *S*, después *Rz(45º)*):
 
 $$
 M_A = R_z(45^\circ) \cdot S = \begin{bmatrix} 
@@ -121,12 +120,12 @@ $$
 
 El factor de escala $2$ multiplica a la **primera columna** (escala el eje local X antes de rotar).
 
-**Matriz resultante de la Secuencia B en espacio global** (primero $R_z(4^\circ)$, después $S$):
+**Matriz resultante de la Secuencia B en espacio global** (primero *Rz(45º)*, después *S*):
 
 $$
-M_B = S \cdot R_z(4^\circ) = \begin{bmatrix} 
-2\cos 4^\circ & -2\sin 4^\circ & 0 & 0 \\ 
-\sin 4^\circ & \cos 4^\circ & 0 & 0 \\ 
+M_B = S \cdot R_z(45^\circ) = \begin{bmatrix} 
+2\cos 45^\circ & -2\sin 45^\circ & 0 & 0 \\ 
+\sin 45^\circ & \cos 45^\circ & 0 & 0 \\ 
 0 & 0 & 1 & 0 \\ 
 0 & 0 & 0 & 1 
 \end{bmatrix}
@@ -134,7 +133,8 @@ $$
 
 El factor de escala $2$ multiplica a la **primera fila** (escala la coordenada X global tras haber aplicado la rotación).
 
-Dado que $M_A \neq M_B$ (incluso con el mismo ángulo $\theta$, $R_z(\theta) \cdot S \neq S \cdot R_z(\theta)$ al ser $S$ un escalado no uniforme), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
+Dado que $M_A \neq M_B$ (al ser $S$ un escalado no uniforme, $$R_z(45^\circ) \cdot S \neq S \cdot R_z(45^\circ)$$
+), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
 
 ## Ejercicio 5
 Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (Near Clip Plane).
