@@ -17,20 +17,22 @@ Repositorio con el código correspondiente a los ejercicios del seminario.
 1. [Ejercicio 1](#ejercicio-1)
 2. [Ejercicio 2](#ejercicio-2)
 3. [Ejercicio 3](#ejercicio-3)
-4. [Ejercicio 5](#ejercicio-5)
-5. [Ejercicio 6](#ejercicio-6)
-6. [Ejercicio 7](#ejercicio-7)
-7. [Ejercicio 8](#ejercicio-8)
-8. [Ejercicio 10](#ejercicio-10)
-9. [Ejercicio 11](#ejercicio-11)
-10. [Ejercicio 12](#ejercicio-12)
-11. [Ejercicio 13](#ejercicio-13)
-12. [Ejercicio 14](#ejercicio-14)
-13. [Ejercicio 15](#ejercicio-15)
-14. [Ejercicio 16](#ejercicio-16)
-15. [Ejercicio 17](#ejercicio-17)
-16. [Ejercicio 18](#ejercicio-18)
-17. [Ejercicio 19](#ejercicio-19)
+4. [Ejercicio 4](#ejercicio-4)
+5. [Ejercicio 5](#ejercicio-5)
+6. [Ejercicio 6](#ejercicio-6)
+7. [Ejercicio 7](#ejercicio-7)
+8. [Ejercicio 8](#ejercicio-8)
+9. [Ejercicio 9](#ejercicio-9)
+10. [Ejercicio 10](#ejercicio-10)
+11. [Ejercicio 11](#ejercicio-11)
+12. [Ejercicio 12](#ejercicio-12)
+13. [Ejercicio 13](#ejercicio-13)
+14. [Ejercicio 14](#ejercicio-14)
+15. [Ejercicio 15](#ejercicio-15)
+16. [Ejercicio 16](#ejercicio-16)
+17. [Ejercicio 17](#ejercicio-17)
+18. [Ejercicio 18](#ejercicio-18)
+19. [Ejercicio 19](#ejercicio-19)
 
 </details>
 
@@ -135,6 +137,33 @@ El factor de escala $2$ multiplica a la **primera fila** (escala la coordenada X
 
 Dado que $M_A \neq M_B$ (al ser $S$ un escalado no uniforme, $$R_z(45^\circ) \cdot S \neq S \cdot R_z(45^\circ)$$
 ), la transformación resultante $v' = M \cdot v$ es distinta en cada secuencia.
+
+## Ejercicio 4
+** **Dado un objeto con Position (2, 0, -5) y Rotation (0, 90, 0) en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como *P_local* = (1, 1, 1)? Indica la función específica de Unity que realiza esta operación.**
+
+---
+
+Para convertir un punto definido en el espacio local de un objeto al sistema de coordenadas global (mundial) en Unity, se utiliza la función específica **`transform.TransformPoint(Vector3 position)`** del componente `Transform`. Este método aplica automáticamente la escala, rotación y traslación del objeto sobre el punto dado (equivalente a multiplicarlo por su matriz de modelo $M$).
+
+**Código en C#:**
+```csharp
+void Start() {
+    Vector3 localPoint = new Vector3(1f, 1f, 1f);
+    Vector3 globalPoint = transform.TransformPoint(localPoint);
+
+    Debug.Log("Punto local:" + localPoint);
+    Debug.Log("Punto en espacio global: " + globalPoint); // Resultado: (3.0, 1.0, -6.0)
+}
+```
+
+**Cálculo del resultado:**
+
+Partiendo de `Position (2, 0, -5)` y `Rotation (0, 90, 0)`:
+
+1. **Rotación:** Al girar 90° alrededor del eje Y, el eje Z local pasa a apuntar hacia $+X$ global y el eje X local pasa a apuntar hacia $-Z$ global, convirtiendo $(1, 1, 1)$ en $(1, 1, -1)$.
+2. **Traslación:** Al sumar la posición del objeto $(2, 0, -5)$, las coordenadas globales resultantes son **`(3, 1, -6)`**.
+
+![gif](Ejercicio4/ejercicio4.gif)
 
 ## Ejercicio 5
 Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (Near Clip Plane).
