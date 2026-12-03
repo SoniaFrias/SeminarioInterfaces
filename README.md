@@ -240,6 +240,37 @@ En el script no existe una propiedad "projection" con valor "orthographic", sino
 ![gif](Ejercicio8/ejercicio8.gif)
 
 
+## Ejercicio 9
+**Especifica cómo realizar las siguientes operaciones de rotación utilizando exclusivamente la estructura `Quaternion` (evitando `Transform.Rotate` o el uso de ángulos de Euler directos):**
+- **Una rotación de 60º alrededor del eje Y global.**
+- **Orientar el eje frontal de un objeto hacia un punto objetivo en el espacio.**
+- **Una interpolación esférica suave entre dos orientaciones.**
+
+---
+
+Para operar con cuaterniones de forma directa y evitar problemas como el bloqueo de cardán (*gimbal lock*), Unity proporciona métodos estáticos y operadores dentro de la estructura `Quaternion`:
+
+1. **Rotación de 60º alrededor del eje Y global** (cubo verde):
+   Se utiliza **`Quaternion.AngleAxis(float angle, Vector3 axis)`** pasando el ángulo y el eje mundial `Vector3.up` (igual a hacer `new Vector3(0f, 1f, 0f)`). Para aplicarla sobre la orientación actual respecto al espacio global, se multiplica el cuaternión de rotación por la izquierda (`rotacionY * transform.rotation`):
+   ```csharp
+   Quaternion rotationY = Quaternion.AngleAxis(60f, Vector3.up);
+   transform.rotation = rotationY * transform.rotation; // Aplica el giro en espacio global
+   ```
+2. **Orientar el eje frontal (`+Z`) de un objeto hacia un punto objetivo** (cubo azul):
+Se utiliza **`Quaternion.LookRotation(Vector3 forward, Vector3 upwards)`**, pasándole el vector dirección normalizado (o directo) desde la posición del objeto hasta el punto objetivo (`puntoObjetivo - transform.position`) en el ejemplo el objetivo es la esfera azul:
+```csharp
+Vector3 direction = puntoObjetivo - transform.position;
+transform.rotation = Quaternion.LookRotation(direction);
+```
+3. **Interpolación esférica suave entre dos orientaciones** (cubo rojo):
+Se utiliza **`Quaternion.Slerp(Quaternion a, Quaternion b, float t)`** (*Spherical Linear Interpolation*), que interpola a velocidad angular constante entre una rotación inicial `rotacionA` y una final `rotacionB` según un factor `t` comprendido entre `0` y `1`:
+```csharp
+transform.rotation = Quaternion.Slerp(rotationA, rotationB, t);
+```
+> **Nota visual:** Cada cubo incorpora una pequeña esfera azul oscuro en su cara frontal (`+Z`) que actúa como marcador de orientación, permitiendo distinguir visualmente hacia dónde apunta el frente de cada objeto tras aplicar su respectiva rotación.
+
+![gif](Ejercicio9/ejercicio9.gif)
+
 ## Ejercicio 10
 **¿Cómo puedes averiguar la matriz de proyección en perspectiva que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?**
 
